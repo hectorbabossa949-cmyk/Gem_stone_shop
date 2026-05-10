@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gem Stone Shop</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to right, #0f172a, #1e293b);
+            color: white;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(5px);
+        }
+
+        header h1 {
+            font-size: 40px;
+            color: gold;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #ddd;
+        }
+
+        .search-box {
+            text-align: center;
+            margin: 25px;
+        }
+
+        .search-box input {
+            width: 300px;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            padding-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            color: black;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.03);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card-content h2 {
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .price {
+            color: crimson;
+            font-size: 20px;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 10px;
+            background: #0f172a;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: gold;
+            color: black;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #ddd;
+            margin-top: 30px;
+        }
+
+        @media(max-width: 600px) {
+            .search-box input {
+                width: 90%;
+            }
+
+            header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>💎 Luxury Gem Stone Shop 💎</h1>
+        <p>Discover the beauty of rare gemstones</p>
+    </header>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search gemstones..." />
+    </div>
+
+    <section class="container" id="gemContainer">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=800&auto=format&fit=crop"
+                alt="Ruby">
+            <div class="card-content">
+                <h2>Ruby</h2>
+                <p>Bright red gemstone symbolizing passion and love.</p>
+                <div class="price">$500</div>
+                <button onclick="buyGem('Ruby')">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=800&auto=format&fit=crop"
+                alt="Diamond">
+            <div class="card-content">
+                <h2>Diamond</h2>
+                <p>The strongest and most brilliant precious stone.</p>
+                <div class="price">$1200</div>
+                <button onclick="buyGem('Diamond')">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=800&auto=format&fit=crop"
+                alt="Crystal">
+            <div class="card-content">
+                <h2>Crystal</h2>
+                <p>Beautiful clear crystal with calming energy.</p>
+                <div class="price">$150</div>
+                <button onclick="buyGem('Crystal')">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=800&auto=format&fit=crop"
+                alt="Emerald">
+            <div class="card-content">
+                <h2>Emerald</h2>
+                <p>Green gemstone known for elegance and beauty.</p>
+                <div class="price">$700</div>
+                <button onclick="buyGem('Emerald')">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?q=80&w=800&auto=format&fit=crop"
+                alt="Sapphire">
+            <div class="card-content">
+                <h2>Sapphire</h2>
+                <p>Deep blue gemstone representing wisdom.</p>
+                <div class="price">$850</div>
+                <button onclick="buyGem('Sapphire')">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1615655406736-b37c4fabf923?q=80&w=800&auto=format&fit=crop"
+                alt="Opal">
+            <div class="card-content">
+                <h2>Opal</h2>
+                <p>Colorful gemstone with rainbow reflections.</p>
+                <div class="price">$400</div>
+                <button onclick="buyGem('Opal')">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=800&auto=format&fit=crop"
+                alt="Pearl">
+            <div class="card-content">
+                <h2>Pearl</h2>
+                <p>Classic white pearl with timeless elegance.</p>
+                <div class="price">$300</div>
+                <button onclick="buyGem('Pearl')">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1543295204-8e6d1ce1c1a5?q=80&w=800&auto=format&fit=crop"
+                alt="Amethyst">
+            <div class="card-content">
+                <h2>Amethyst</h2>
+                <p>Purple gemstone associated with peace and calm.</p>
+                <div class="price">$250</div>
+                <button onclick="buyGem('Amethyst')">Buy Now</button>
+            </div>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 Luxury Gem Stone Shop | Designed with HTML, CSS & JavaScript</p>
+    </footer>
+
+    <script>
+        function buyGem(name) {
+            alert('You selected: ' + name);
+        }
+
+        const searchInput = document.getElementById('searchInput');
+        const cards = document.querySelectorAll('.card');
+
+        searchInput.addEventListener('keyup', function () {
+            const value = searchInput.value.toLowerCase();
+
+            cards.forEach(card => {
+                const title = card.querySelector('h2').textContent.toLowerCase();
+
+                if (title.includes(value)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
